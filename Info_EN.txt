@@ -1,0 +1,57 @@
+ZIPLINK – USER GUIDE (ENGLISH)
+==============================
+Many files. One download.
+
+Website and source code:
+https://repsivgame-ship-it.github.io/ZipLink/
+https://github.com/repsivgame-ship-it/ZipLink
+
+1. WHAT IS ZIPLINK?
+ZipLink bundles multiple download links into a single shareable URL. The website downloads the files on request and creates a ZIP archive directly in your browser. No sign-up or separate ZIP server is needed.
+
+2. HOW TO USE IT
+1) Open the website.
+2) Paste direct HTTPS download links, one per line.
+3) Optionally select files from your device.
+4) Enter the archive name, e.g. Project.zip.
+5) Click "ZIP herunterladen" (Download ZIP). Follow the progress and save or open the archive.
+
+3. SHARE A BUNDLE LINK
+Click "Sammellink erstellen" (Create bundle link), then "Link kopieren" (Copy link).
+Send it via chat, email or messenger.
+Recipients open the link: the file URLs and archive name are prefilled.
+Then click "ZIP herunterladen" (Download ZIP). The archive is created at this step, not when the link is opened.
+Local files are NOT transferred through the share link.
+The current website interface is in German.
+
+4. TEST LINK
+This example includes README.md and netlify.toml from the repository:
+https://repsivgame-ship-it.github.io/ZipLink/#name=Testpaket.zip&u=https%3A%2F%2Fraw.githubusercontent.com%2Frepsivgame-ship-it%2FZipLink%2Fmain%2FREADME.md&u=https%3A%2F%2Fraw.githubusercontent.com%2Frepsivgame-ship-it%2FZipLink%2Fmain%2Fnetlify.toml
+Both files should be included in Testpaket.zip if the downloads succeed.
+
+5. GENERATE LINKS PROGRAMMATICALLY (INCLUDING AI ASSISTANTS)
+Format:
+https://repsivgame-ship-it.github.io/ZipLink/#name=Package.zip&u=LINK1&u=LINK2
+name = desired ZIP archive filename
+u = direct HTTPS file URL; repeat this parameter for every file.
+LINK1 and LINK2 are placeholders. URL-encode the parameter values.
+JavaScript example:
+const p = new URLSearchParams();
+p.set("name", "Package.zip");
+for (const url of urls) p.append("u", url);
+const link = "https://repsivgame-ship-it.github.io/ZipLink/#" + p.toString();
+Here, urls is an array of direct HTTPS download links.
+No API key is required. The link contains URLs, not the actual file data.
+
+6. LIMITS AND TROUBLESHOOTING
+- Up to 50 files (local and remote combined) and 150 MiB (157,286,400 bytes) of source data per archive.
+- Original ZIP files are preserved as separate files within the archive; they are not extracted. Files are stored without additional compression.
+- Duplicate URLs are removed; identical filenames are renamed to avoid collisions.
+- Links requiring login, expired URLs, HTML download pages and servers without appropriate CORS permissions may fail.
+- If a download fails, open the original link, download the file manually and add it as a local file. You may also confirm creation of a partial archive.
+- Very long bundle links may not work in every app.
+- Use trusted sources only. Do not share private or secret download URLs. Recipients can see the included URLs.
+- A modern browser and sufficient free memory are required.
+
+7. SELF-HOSTING
+index.html is a standalone static website. No installation or build step is required. GitHub Pages: main, / (root). Netlify: publish directory ".", no build command. netlify.toml is already included. Use public HTTPS hosting for links that work across devices.
