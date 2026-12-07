@@ -1,0 +1,56 @@
+ZIPLINK – ANLEITUNG (DEUTSCH)
+=============================
+Viele Dateien. Ein Download.
+
+Website und Quellcode:
+https://repsivgame-ship-it.github.io/ZipLink/
+https://github.com/repsivgame-ship-it/ZipLink
+
+1. WAS IST ZIPLINK?
+ZipLink bündelt mehrere Downloadlinks in einer einzigen teilbaren URL. Die Website lädt die Dateien auf Wunsch herunter und erstellt daraus ein ZIP-Archiv direkt im Browser. Keine Anmeldung, kein zusätzlicher ZIP-Server.
+
+2. SO GEHT'S
+1) Website öffnen.
+2) Direkte HTTPS-Downloadlinks einfügen, einen pro Zeile.
+3) Optional Dateien vom eigenen Gerät auswählen.
+4) Gewünschten ZIP-Dateinamen eingeben, z. B. Projektpaket.zip.
+5) „ZIP herunterladen“ anklicken. Den Fortschritt verfolgen und die ZIP speichern bzw. öffnen.
+
+3. EINEN SAMMELLINK TEILEN
+„Sammellink erstellen“ und dann „Link kopieren“ anklicken.
+Den Link per Chat, E-Mail oder Messenger verschicken.
+Empfänger öffnen ihn: Links und Archivname sind bereits eingetragen.
+Dann „ZIP herunterladen“ anklicken. Die ZIP entsteht erst bei diesem Schritt.
+Lokale Dateien werden NICHT über den Sammellink übertragen.
+
+4. TESTLINK
+Dieses Beispiel enthält README.md und netlify.toml aus dem Repository:
+https://repsivgame-ship-it.github.io/ZipLink/#name=Testpaket.zip&u=https%3A%2F%2Fraw.githubusercontent.com%2Frepsivgame-ship-it%2FZipLink%2Fmain%2FREADME.md&u=https%3A%2F%2Fraw.githubusercontent.com%2Frepsivgame-ship-it%2FZipLink%2Fmain%2Fnetlify.toml
+Beide Dateien sollen nach erfolgreichem Abruf in Testpaket.zip enthalten sein.
+
+5. SAMMELLINKS SELBST PROGRAMMIEREN (AUCH FÜR KI-ASSISTENTEN)
+Format:
+https://repsivgame-ship-it.github.io/ZipLink/#name=Paket.zip&u=LINK1&u=LINK2
+name = gewünschter ZIP-Dateiname
+u = direkte HTTPS-Datei-URL; für jede Datei ein eigener u-Parameter.
+LINK1 und LINK2 sind Platzhalter. Werte müssen URL-kodiert werden.
+JavaScript-Beispiel:
+const p = new URLSearchParams();
+p.set("name", "Paket.zip");
+for (const url of urls) p.append("u", url);
+const link = "https://repsivgame-ship-it.github.io/ZipLink/#" + p.toString();
+Dabei ist urls ein Array mit direkten HTTPS-Downloadlinks.
+Kein API-Key erforderlich. Der Link enthält die URLs, nicht die Dateiinhalte.
+
+6. GRENZEN UND FEHLER
+- Maximal 50 Dateien (lokal und online zusammen) und 150 MiB (157.286.400 Bytes) Quelldaten pro ZIP.
+- Original-ZIPs bleiben als einzelne ZIP-Dateien im Archiv; sie werden nicht entpackt. Dateien werden ohne zusätzliche Komprimierung gespeichert.
+- Doppelte URLs werden entfernt; gleichnamige Dateien erhalten unterschiedliche Namen.
+- Links mit Login, abgelaufene URLs, HTML-Downloadseiten oder Server ohne passende CORS-Freigabe können scheitern.
+- Bei Fehlern: Original-Link öffnen, Datei manuell laden und lokal hinzufügen. Fehlgeschlagene Dateien können nach Bestätigung beim ZIP-Erstellen ausgelassen werden.
+- Sehr lange Sammellinks funktionieren möglicherweise nicht in jeder App.
+- Nur vertrauenswürdige Quellen verwenden. Keine privaten oder geheimen Downloadlinks teilen. Empfänger sehen die enthaltenen URLs.
+- Ein aktueller Browser und ausreichend freier Arbeitsspeicher sind erforderlich.
+
+7. SELBST HOSTEN
+index.html ist eine eigenständige statische Website. Kein Build-Schritt und keine Installation erforderlich. GitHub Pages: main, / (root). Netlify: Veröffentlichungsverzeichnis ".", kein Build-Befehl. Die netlify.toml ist bereits enthalten. Für geräteübergreifende Sammellinks öffentlich per HTTPS hosten.
