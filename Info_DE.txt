@@ -43,14 +43,21 @@ Dabei ist urls ein Array mit direkten HTTPS-Downloadlinks.
 Kein API-Key erforderlich. Der Link enthält die URLs, nicht die Dateiinhalte.
 
 6. GRENZEN UND FEHLER
-- Maximal 50 Dateien (lokal und online zusammen) und 150 MiB (157.286.400 Bytes) Quelldaten pro ZIP.
+- Maximal 50 Dateien (lokal und online zusammen) und 3 GiB (3.221.225.472 Bytes) Quelldaten pro ZIP.
 - Original-ZIPs bleiben als einzelne ZIP-Dateien im Archiv; sie werden nicht entpackt. Dateien werden ohne zusätzliche Komprimierung gespeichert.
 - Doppelte URLs werden entfernt; gleichnamige Dateien erhalten unterschiedliche Namen.
 - Links mit Login, abgelaufene URLs, HTML-Downloadseiten oder Server ohne passende CORS-Freigabe können scheitern.
 - Bei Fehlern: Original-Link öffnen, Datei manuell laden und lokal hinzufügen. Fehlgeschlagene Dateien können nach Bestätigung beim ZIP-Erstellen ausgelassen werden.
 - Sehr lange Sammellinks funktionieren möglicherweise nicht in jeder App.
 - Nur vertrauenswürdige Quellen verwenden. Keine privaten oder geheimen Downloadlinks teilen. Empfänger sehen die enthaltenen URLs.
-- Ein aktueller Browser und ausreichend freier Arbeitsspeicher sind erforderlich.
+- Ein aktueller Browser und ausreichend freier Speicher sind erforderlich. Große Archive werden möglichst direkt auf den Datenträger oder in den Browser-Speicher (OPFS) geschrieben; andernfalls nutzt ZipLink den Arbeitsspeicher. Insbesondere auf Mobilgeräten können große Pakete trotzdem scheitern.
 
 7. SELBST HOSTEN
 index.html ist eine eigenständige statische Website. Kein Build-Schritt und keine Installation erforderlich. GitHub Pages: main, / (root). Netlify: Veröffentlichungsverzeichnis ".", kein Build-Befehl. Die netlify.toml ist bereits enthalten. Für geräteübergreifende Sammellinks öffentlich per HTTPS hosten.
+
+8. HINWEISE FÜR KI-ASSISTENTEN
+- Verwende echte, recherchierte direkte HTTPS-Dateilinks; keine erfundenen Links oder Download-Landingpages. Prüfe Quelle und Lizenz.
+- Kodiere jeden Parameterwert einzeln (URLSearchParams); wiederhole u für jede URL. Gib dem Nutzer einen anklickbaren Sammellink statt einer langen Einzelliste.
+- Optional strict=1 im URL-Fragment: Bei fehlgeschlagenen Dateien wird keine unvollständige ZIP erstellt. Optional mode=memory: erzwingt die speicherbasierte Ausgabe; für große Dateien normalerweise nicht sinnvoll.
+- Der Nutzer startet den Download selbst. Behaupte nicht, dass die ZIP bereits erstellt oder heruntergeladen wurde. Bei CORS-Problemen direkte Einzel-Downloads oder BrowserBridge für erlaubte öffentliche Quellen erwägen.
+- Andere Projekte: https://github.com/repsivgame-ship-it/BrowserBridge
