@@ -10,3 +10,9 @@ Importiere dieses Repository in Netlify. Die Datei `netlify.toml` legt das Verö
 
 ## Grenzen
 Nur direkt abrufbare HTTPS-Dateien, deren Anbieter Browserabrufe zulassen. Login-geschützte URLs und durch CORS blockierte Downloads funktionieren nicht automatisch. Sammellinks enthalten die Original-URLs; keine vertraulichen URLs teilen. Die ZIP-Erstellung erfolgt im Browser.
+
+## Documentation / Anleitungen
+
+- [Deutsch – Info_DE.txt](Info_DE.txt)
+- [English – Info_EN.txt](Info_EN.txt)
+
