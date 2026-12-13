@@ -44,14 +44,21 @@ Here, urls is an array of direct HTTPS download links.
 No API key is required. The link contains URLs, not the actual file data.
 
 6. LIMITS AND TROUBLESHOOTING
-- Up to 50 files (local and remote combined) and 150 MiB (157,286,400 bytes) of source data per archive.
+- Up to 50 files (local and remote combined) and 3 GiB (3,221,225,472 bytes) of source data per archive.
 - Original ZIP files are preserved as separate files within the archive; they are not extracted. Files are stored without additional compression.
 - Duplicate URLs are removed; identical filenames are renamed to avoid collisions.
 - Links requiring login, expired URLs, HTML download pages and servers without appropriate CORS permissions may fail.
 - If a download fails, open the original link, download the file manually and add it as a local file. You may also confirm creation of a partial archive.
 - Very long bundle links may not work in every app.
 - Use trusted sources only. Do not share private or secret download URLs. Recipients can see the included URLs.
-- A modern browser and sufficient free memory are required.
+- A modern browser and sufficient storage are required. Large archives are streamed to disk or browser storage (OPFS) when supported; otherwise memory is used. Large bundles may still fail, especially on mobile devices.
 
 7. SELF-HOSTING
 index.html is a standalone static website. No installation or build step is required. GitHub Pages: main, / (root). Netlify: publish directory ".", no build command. netlify.toml is already included. Use public HTTPS hosting for links that work across devices.
+
+8. AI ASSISTANT INTEGRATION
+- Use real, researched direct HTTPS file URLs, not invented links or download landing pages. Verify sources and licenses.
+- Encode each parameter value using URLSearchParams; repeat u for each URL. Return one clickable bundle link rather than a long list of individual URLs.
+- Optional strict=1 in the fragment: abort instead of producing an incomplete ZIP if any file fails. Optional mode=memory: force memory-based output; normally unsuitable for large files.
+- The user starts the download. Do not claim that the ZIP has already been created or downloaded. For CORS failures, consider individual downloads or BrowserBridge for permitted public sources.
+- Related project: https://github.com/repsivgame-ship-it/BrowserBridge
